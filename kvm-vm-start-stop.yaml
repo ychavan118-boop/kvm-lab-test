@@ -1,0 +1,11 @@
+- name: kvm-vm-start-stop
+  hosts: localhost
+  gather_facts: no
+  tasks:
+    - name: Start KVM VM
+      command: virsh start my_vm_name
+      ignore_errors: yes
+
+    - name: Stop KVM VM
+      command: virsh shutdown my_vm_name
+      ignore_errors: yes
